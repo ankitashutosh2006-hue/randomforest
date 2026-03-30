@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit A. Jena | Ensemble Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Work+Sans:wght@200;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --forest-green: #059669; --leaf-glow: #34d399; --bg-dark: #010409; }
+        body { margin: 0; background-color: var(--bg-dark); color: #f9fafb; font-family: 'Work Sans', sans-serif; overflow-x: hidden; }
+        
+        canvas#ensemble-canvas { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; opacity: 0.9; }
+        
+        .mono { font-family: 'Syncopate', sans-serif; text-transform: uppercase; letter-spacing: 0.25em; font-size: 10px; color: var(--forest-green); }
+        .forest-glow { text-shadow: 0 0 20px rgba(52, 211, 153, 0.5); }
+
+        /* Professional Designer Bento Layout */
+        .ensemble-card {
+            background: rgba(13, 17, 23, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .ensemble-card:hover {
+            border-color: rgba(52, 211, 153, 0.3);
+            transform: translateY(-8px) scale(1.01);
+            background: rgba(13, 17, 23, 0.6);
+            box-shadow: 0 15px 50px rgba(5, 150, 105, 0.1);
+        }
+
+        /* Hover Line Draw Effect */
+        .branch-draw {
+            position: absolute; bottom: 0; left: 0; width: 0%; height: 2px;
+            background: linear-gradient(90deg, var(--forest-green), var(--leaf-glow), transparent);
+            transition: 0.8s ease-out;
+        }
+        .ensemble-card:hover .branch-draw { width: 100%; }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="ensemble-canvas"></canvas>
+
+    <main class="relative z-10 mix-blend-lighten">
+
+        <nav class="p-8 md:p-12 flex justify-between items-center fixed top-0 w-full z-50 mix-blend-difference">
+            <div class="flex items-center gap-3">
+                <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="mono text-emerald-400">ENSEMBLE_STATUS: OPERATIONAL</span>
+            </div>
+            <div class="mono text-gray-500 hover:text-white transition cursor-pointer">
+                A.JENA // [B.TECH_PROD_ENGG // ML]
+            </div>
+        </nav>
+
+        <section class="min-h-screen flex flex-col justify-center px-6 md:px-24 py-40">
+            <div class="max-w-6xl space-y-6">
+                <p class="mono text-gray-600 tracking-[0.6em]">Architecture of Decision Systems</p>
+                <h1 class="text-7xl md:text-[140px] font-black tracking-tighter leading-none forest-glow">
+                    ANKIT <br> <span class="text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.7)">ASHUTOSH</span> <br> JENA
+                </h1>
+                <div class="flex flex-col md:flex-row gap-12 items-start md:items-center mt-16 pt-16 border-t border-gray-900/50">
+                    <p class="text-gray-300 max-w-2xl text-xl md:text-2xl font-extralight leading-relaxed">
+                        Optimizing complex **Production Systems** by engineering highly accurate, ensemble-based **Machine Learning** models.
+                    </p>
+                    <button class="mono text-[10px] px-12 py-6 bg-emerald-600/10 border border-emerald-500/20 text-emerald-300 rounded-full hover:bg-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300">
+                        Initiate Forecast
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-12 max-w-[1700px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <div class="ensemble-card col-span-12 md:col-span-8 p-12 md:p-16 group" data-anim="normal">
+                <div class="mono mb-3">MOD_01 // DECISION_TREE_ENSEMBLE</div>
+                <h3 class="text-4xl md:text-5xl font-bold mb-8 tracking-tight group-hover:text-emerald-300 transition-colors">Random Forest Architecture</h3>
+                <p class="text-gray-400 font-extralight text-lg leading-relaxed max-w-3xl">Implementing robust classification and regression models (Scikit-Learn). Utilizing bagging methodologies to combat overfitting in high-dimensional production datasets.</p>
+                <div class="branch-draw"></div>
+            </div>
+
+            <div class="ensemble-card col-span-12 md:col-span-4 p-12 group flex flex-col justify-between" data-anim="latency">
+                <div class="mono mb-3">MOD_02 // SYSTEM_OPTIMIZATION</div>
+                <h4 class="text-3xl font-semibold mb-6 tracking-tight">Model Compression</h4>
+                <p class="text-gray-400 font-light text-base leading-relaxed">Techniques: Pruning, Quantization, and Distillation. Porting complex models to edge devices (NVIDIA Jetson) for real-time inference.</p>
+                <div class="branch-draw"></div>
+            </div>
+
+            <div class="ensemble-card col-span-12 md:col-span-6 p-12 group" data-anim="supply">
+                <div class="mono mb-3">MOD_03 // PREDICTIVE_CONTROL</div>
+                <h4 class="text-3xl font-semibold mb-6 tracking-tight">Industrial Fault Detection</h4>
+                <p class="text-gray-400 font-light leading-relaxed max-w-xl">Optimizing high-speed visual inspection models (OpenCV / PyTorch) to visualize critical points within manufacturing lines.</p>
+                <div class="branch-draw"></div>
+            </div>
+
+            <div class="ensemble-card col-span-12 md:col-span-6 p-12 group" data-anim="normal">
+                <div class="mono mb-3">MOD_04 // FEATURE_ENGINEERING</div>
+                <h4 class="text-3xl font-semibold mb-6 tracking-tight">Supply Chain Forecasting</h4>
+                <p class="text-gray-400 font-light leading-relaxed">Leveraging interpretive models to identify critical variables within complex industrial supply chains and production workflows.</p>
+                <div class="branch-draw"></div>
+            </div>
+        </section>
+
+        <footer class="py-20 text-center border-t border-gray-900/50 mono text-[10px] text-gray-800 tracking-[0.8em]">
+            ANKIT_JENA // SYSTEM_ARCHITECT &copy; 2026 Sambalpur_Node
+        </footer>
+
+    </main>
+
+    <script>
+        const canvas = document.getElementById('ensemble-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        camera.position.set(0, 0, 10);
+        camera.lookAt(0, 0, 0);
+
+        // Interaction Uniforms
+        const uniforms = {
+            uTime: { value: 0 },
+            uMouse: { value: new THREE.Vector2(0, 0) },
+            uVariance: { value: 1.0 }, // Dynamic ensemble variance
+            uAnimState: { value: 0 }  // 0=Normal, 1=Latency, 2=Supply
+        };
+
+        // --- THE DYNAMIC ENSEMBLE SHADER ---
+        // Vertex Shader: Dynamic motion calculation
+        const vertexShader = `
+            varying vec3 vPosition;
+            varying float vGlow;
+            uniform float uTime;
+            uniform vec2 uMouse;
+            uniform float uVariance;
+            uniform int uAnimState;
+
+            void main() {
+                vPosition = position;
+                vec3 pos = position;
+
+                // 1. BASE DYNAMIC CHAOTIC MOTION
+                // Glow intensifies based on time and a random factor
+                float pulse = sin(position.y * 0.5 + uTime * 2.0) * uVariance;
+                float glow = pulse * 0.5 + 0.5;
+
+                // 2. BOX-SPECIFIC HOVER ANIMATIONS
+                // Normal Mode (0): Subtle, drifting chaos
+                if (uAnimState == 0) {
+                    pos.x += sin(pos.y * 0.5 + uTime * 0.2) * 1.5;
+                    pos.y += cos(pos.x * 0.5 + uTime * 0.2) * 1.5;
+                    pos.z += sin(pos.y * 1.0 + uTime * 1.0) * 0.5;
+                }
+                // Latency/Pruning Mode (1): Nodes violently warp and 'break'
+                else if (uAnimState == 1) {
+                    glow *= (step(0.95, sin(uTime * 15.0 + position.y))); // rapid flickering step function
+                    pos += normal * 2.0 * step(0.9, sin(uTime * 10.0 + position.z)); // Turbulent expansion
+                }
+                // Supply Chain Mode (2): Nodes accelerate into high-speed flow
+                else if (uAnimState == 2) {
+                    pos.x += sin(pos.y * 0.2 + uTime * 3.0) * 1.0;
+                    pos.y += cos(pos.x * 0.2 + uTime * 3.0) * 1.0;
+                    pos.z += sin(pos.y * 1.0 + uTime * 1.0) * 0.5;
+                    glow = 1.0; // bright and constant flow
+                }
+
+                vGlow = glow;
+
+                // 3. MOUSE DISTURBANCE (Nodes pull toward mouse)
+                vec2 mouseWorld = uMouse * 8.0; // Multiplier for world space reach
+                float d = distance(pos.xy, mouseWorld);
+
+                if(d < 4.0) {
+                    pos.xy = mix(pos.xy, mouseWorld, (4.0 - d) * 0.05); // Subtle pulling force
+                }
+
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+            }
+        `;
+
+        // Fragment Shader: Lighting clash (Emerald vs. Dark)
+        const fragmentShader = `
+            varying vec3 vPosition;
+            varying float vGlow;
+            uniform float uTime;
+            uniform int uAnimState;
+
+            void main() {
+                // Professional Designer Palette: Deep Emerald and Lime
+                vec3 baseColor = vec3(0.01, 0.4, 0.3); // Deep Forest
+                vec3 glowColor = vec3(0.2, 0.9, 0.6); // Emerald Glow
+
+                // Mix colors based on dynamic shader glow and Z-depth
+                vec3 finalColor = mix(baseColor, glowColor, vGlow);
+                
+                // State-specific lighting adjustments
+                if (uAnimState == 1) { finalColor += glowColor * 0.2; } // add flickering intensity
+                if (uAnimState == 2) { finalColor += glowColor * 0.5; } // constant bright flow
+
+                // Add soft fog based on Z-depth (professional atmospheric effect)
+                float fog = smoothstep(15.0, 5.0, vPosition.z);
+                
+                gl_FragColor = vec4(finalColor, vGlow * fog * 0.7);
+            }
+        `;
+
+        const ensembleMaterial = new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            uniforms,
+            transparent: true,
+            blending: THREE.AdditiveBlending, // Makes colors surge and clash
+            depthTest: false // Crucial for highly dynamic particle systems
+        });
+
+        // --- GENERATING THE SYSTEM (NODES & SYNAPSES) ---
+        const points = [];
+        const lineGeometry = new THREE.BufferGeometry();
+        const positions = [];
+        
+        const forestSpread = 25; // How far the forest covers
+        const treeCount = 100;   // Ensemble variance count
+
+        for(let t = 0; t < treeCount; t++) {
+            // Random root position
+            let currentX = (Math.random() - 0.5) * forestSpread;
+            let currentY = -15; // Roots are below the screen
+            let currentZ = (Math.random() - 0.5) * 5;
+
+            // Generate branches (Decision paths)
+            const branches = Math.floor(Math.random() * 8) + 5;
+            for(let b = 0; b < branches; b++) {
+                let nextX = currentX + (Math.random() - 0.5) * 4;
+                let nextY = currentY + (Math.random() * 3) + 1; // Always grow UP
+                let nextZ = currentZ + (Math.random() - 0.5) * 2;
+
+                positions.push(currentX, currentY, currentZ);
+                positions.push(nextX, nextY, nextZ);
+
+                currentX = nextX;
+                currentY = nextY;
+                currentZ = nextZ;
+            }
+        }
+
+        lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        
+        // 1. Rendering the Synapses (Connecting Lines)
+        const synapses = new THREE.LineSegments(lineGeometry, ensembleMaterial);
+        scene.add(synapses);
+
+
+        // --- ANIMATION & INTERACTION LOOP ---
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+            uniforms.uTime.value = time;
+
+            // Gentle rotation of the entire laboratory field
+            synapses.rotation.y = time * 0.01;
+            synapses.rotation.z = time * 0.005;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Mouse listeners for dynamic warping
+        window.addEventListener('mousemove', (e) => {
+            // Normalized coordinates (-1 to 1) for shader interaction
+            uniforms.uMouse.value.x = (e.clientX / window.innerWidth) * 2 - 1;
+            uniforms.uMouse.value.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // Bento Box Listeners for dynamic hover animations
+        const boxes = document.querySelectorAll('.ensemble-card');
+        boxes.forEach(box => {
+            box.addEventListener('mouseenter', (e) => {
+                const state = e.currentTarget.dataset.anim;
+                // Transition GLSL uAnimState immediately
+                if (state === 'latency') uniforms.uAnimState.value = 1;
+                else if (state === 'supply') uniforms.uAnimState.value = 2;
+                else uniforms.uAnimState.value = 0;
+            });
+            box.addEventListener('mouseleave', () => {
+                uniforms.uAnimState.value = 0; // Return to Normal
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+    </script>
+</body>
+</html>
